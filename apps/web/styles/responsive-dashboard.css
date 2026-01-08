@@ -1,0 +1,65 @@
+/* ===== AutoGrid ===== */
+.auto-grid {
+  width: 100%;
+  display: grid;
+}
+
+/* Mobile: 1 kolom */
+@media (max-width: 576px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+  }
+}
+
+/* Tablet: 2 kolom */
+@media (min-width: 577px) and (max-width: 768px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(50%, 1fr));
+  }
+}
+
+/* Desktop kecil: 3 kolom */
+@media (min-width: 769px) and (max-width: 992px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(33.33%, 1fr));
+  }
+}
+
+/* Desktop besar: 4 kolom */
+@media (min-width: 993px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
+  }
+}
+
+/* ===== Tabel Sticky Header ===== */
+.table-sticky-header {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.table-sticky-header table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f8f9fa;
+}
+
+/* ===== Mobile Card Mode ===== */
+.table-responsive-mobile {
+  display: none;
+}
+
+.table-responsive-desktop {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .table-responsive-desktop {
+    display: none !important;
+  }
+
+  .table-responsive-mobile {
+    display: block !important;
+  }
+}

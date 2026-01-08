@@ -1,0 +1,33 @@
+.react-select__control {
+  border-radius: 8px !important;
+  border-color: #ced4da !important;
+  min-height: 42px !important;
+}
+
+.react-select__control--is-focused {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25) !important;
+}
+
+.react-select__menu {
+  z-index: 9999 !important;
+}
+
+.react-select__option--is-focused {
+  background-color: #e9f2ff !important;
+}
+
+.react-select__option--is-selected {
+  background-color: #0d6efd !important;
+}
+
+.dropdown-fade {
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+.dropdown-fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}

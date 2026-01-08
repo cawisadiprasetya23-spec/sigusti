@@ -1,0 +1,31 @@
+.auto-grid {
+  width: 100%;
+}
+
+/* Mobile: 1 kolom */
+@media (max-width: 576px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr)) !important;
+  }
+}
+
+/* Tablet: 2 kolom */
+@media (min-width: 577px) and (max-width: 768px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(50%, 1fr)) !important;
+  }
+}
+
+/* Desktop kecil: 3 kolom */
+@media (min-width: 769px) and (max-width: 992px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(33.33%, 1fr)) !important;
+  }
+}
+
+/* Desktop besar: 4 kolom */
+@media (min-width: 993px) {
+  .auto-grid {
+    grid-template-columns: repeat(auto-fit, minmax(25%, 1fr)) !important;
+  }
+}

@@ -1,0 +1,59 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+/node_modules
+/apps/*/node_modules
+/packages/*/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Testing
+/coverage
+/apps/*/coverage
+/packages/*/coverage
+
+# Next.js
+/.next/
+/out/
+/apps/*/.next/
+/apps/*/out/
+/packages/*/.next/
+/packages/*/out/
+
+# Production builds
+/build
+/apps/*/build
+/packages/*/build
+
+# Miscellaneous
+.DS_Store
+*.pem
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env*
+/apps/*/.env*
+/packages/*/.env*
+
+# Vercel
+.vercel
+/apps/*/.vercel
+
+# TypeScript
+*.tsbuildinfo
+/apps/*/*.tsbuildinfo
+/packages/*/*.tsbuildinfo
+next-env.d.ts
+/apps/*/next-env.d.ts
+/packages/*/next-env.d.ts
+
+# Editor directories and swap files
+*.swp
+*.swo
+.idea/
+.vscode/

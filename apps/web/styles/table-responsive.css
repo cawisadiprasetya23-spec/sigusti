@@ -1,0 +1,19 @@
+/* Desktop: tampilkan tabel */
+.table-responsive-desktop {
+  display: block;
+}
+
+.table-responsive-mobile {
+  display: none;
+}
+
+/* Mobile: tampilkan card list */
+@media (max-width: 768px) {
+  .table-responsive-desktop {
+    display: none !important;
+  }
+
+  .table-responsive-mobile {
+    display: block !important;
+  }
+}
