@@ -109,9 +109,10 @@ app.use("/api/media-surat", mediaSuratRoutes);
 app.use("/api/status-surat", statusSuratRoutes);
 
 // Surat Masuk (grouped)
-app.use("/api/surat-masuk", suratMasukRoutes);
+// Note: More specific routes must be mounted before the general route
 app.use("/api/surat-masuk/queue", suratMasukQueueRoutes);
 app.use("/api/surat-masuk/timeline", suratMasukTimelineRoutes);
+app.use("/api/surat-masuk", suratMasukRoutes);
 
 // Surat Keluar (grouped)
 app.use("/api/surat-keluar", suratKeluarRoutes);

@@ -132,14 +132,23 @@ export async function previewFile(req, res) {
       return fail(res, "Nama file tidak valid", 400);
     }
 
-    const uploadDir = path.join(process.cwd(), "uploads", "surat-masuk");
-    const filePath = path.join(uploadDir, filename);
+    // Try new location first
+    const uploadDirNew = path.join(process.cwd(), "uploads", "surat-masuk");
+    const filePathNew = path.join(uploadDirNew, filename);
 
-    if (!fs.existsSync(filePath)) {
-      return fail(res, "File tidak ditemukan", 404);
+    if (fs.existsSync(filePathNew)) {
+      return res.sendFile(path.resolve(filePathNew));
     }
 
-    res.sendFile(path.resolve(filePath));
+    // Fallback to old location for backward compatibility
+    const uploadDirOld = path.join(process.cwd(), "uploads");
+    const filePathOld = path.join(uploadDirOld, filename);
+
+    if (fs.existsSync(filePathOld)) {
+      return res.sendFile(path.resolve(filePathOld));
+    }
+
+    return fail(res, "File tidak ditemukan", 404);
   } catch (err) {
     console.error("ERROR PREVIEW FILE:", err);
     fail(res, "Gagal mengambil file");
@@ -157,14 +166,23 @@ export async function downloadFile(req, res) {
       return fail(res, "Nama file tidak valid", 400);
     }
 
-    const uploadDir = path.join(process.cwd(), "uploads", "surat-masuk");
-    const filePath = path.join(uploadDir, filename);
+    // Try new location first
+    const uploadDirNew = path.join(process.cwd(), "uploads", "surat-masuk");
+    const filePathNew = path.join(uploadDirNew, filename);
 
-    if (!fs.existsSync(filePath)) {
-      return fail(res, "File tidak ditemukan", 404);
+    if (fs.existsSync(filePathNew)) {
+      return res.download(filePathNew);
     }
 
-    res.download(filePath);
+    // Fallback to old location for backward compatibility
+    const uploadDirOld = path.join(process.cwd(), "uploads");
+    const filePathOld = path.join(uploadDirOld, filename);
+
+    if (fs.existsSync(filePathOld)) {
+      return res.download(filePathOld);
+    }
+
+    return fail(res, "File tidak ditemukan", 404);
   } catch (err) {
     console.error("ERROR DOWNLOAD FILE:", err);
     fail(res, "Gagal mengunduh file");
