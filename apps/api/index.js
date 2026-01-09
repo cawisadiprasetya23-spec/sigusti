@@ -76,11 +76,18 @@ app.use(
 // ----------------------------------------
 // STATIC FILES
 // ----------------------------------------
-// Semua file di apps/api/uploads bisa diakses via:
-// http://localhost:5000/uploads/<filename>
-// http://localhost:5000/uploads/tindak-lanjut/<filename>
-// http://localhost:5000/uploads/users/<filename>
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// Secure file access: Only expose specific subfolders publicly
+// Surat masuk files are protected via API endpoints with authentication
+// Other subfolders can be accessed directly if needed
+if (process.env.EXPOSE_UPLOADS_PUBLIC === "true") {
+  // Dev mode: expose all uploads (use with caution)
+  app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+} else {
+  // Production mode: only expose specific subfolders
+  app.use("/uploads/users", express.static(path.join(__dirname, "uploads", "users")));
+  app.use("/uploads/tindak-lanjut", express.static(path.join(__dirname, "uploads", "tindak-lanjut")));
+  // Note: surat-masuk files are accessed via authenticated API endpoints only
+}
 
 // ========================================
 // API ROUTES
