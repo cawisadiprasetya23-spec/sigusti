@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import {
   SuratMasuk,
   SuratMasukExportRow,
@@ -18,12 +19,11 @@ interface NoticeState {
 }
 
 export function useSuratMasuk() {
+  const { data: session, status } = useSession();
+
   const [items, setItems] = useState<SuratMasuk[]>([]);
   const [loading, setLoading] = useState(false);
-  const [notice, setNotice] = useState<NoticeState>({
-    type: "",
-    text: "",
-  });
+  const [notice, setNotice] = useState<NoticeState>({ type: "", text: "" });
 
   const [state, setState] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
@@ -41,14 +41,30 @@ export function useSuratMasuk() {
 
   const [startDate, setStartDate] = useState<string>("");
   const [endDate, setEndDate] = useState<string>("");
-  
+
   const [exportingXlsx, setExportingXlsx] = useState(false);
   const [exportingCsv, setExportingCsv] = useState(false);
 
+  const hasToken =
+    status === "authenticated" && !!session?.backendToken;
+
+  console.log("useSuratMasuk SESSION:", {
+    status,
+    token: session?.backendToken,
+  });
+
   const loadStats = async () => {
+    if (!hasToken) return;
+
     const res = await SuratMasukService.getStats();
+
     if (res.ok) {
       setStats(res.data);
+    } else {
+      setNotice({
+        type: "danger",
+        text: "Gagal memuat statistik surat masuk.",
+      });
     }
   };
 
@@ -58,6 +74,8 @@ export function useSuratMasuk() {
     pageValue: number,
     limitValue: number
   ) => {
+    if (!hasToken) return;
+
     setLoading(true);
 
     const res = await SuratMasukService.getAll(
@@ -97,9 +115,11 @@ export function useSuratMasuk() {
   }, [search]);
 
   useEffect(() => {
+    if (!hasToken) return;
+
     loadData(state, debouncedSearch, page, limit);
     loadStats();
-  }, [state, debouncedSearch, page, limit]);
+  }, [state, debouncedSearch, page, limit, hasToken]);
 
   const handleAddNew = () => {
     setEditData(null);
@@ -110,6 +130,7 @@ export function useSuratMasuk() {
     const found =
       items.find((it) => it.id === id) ||
       items.find((it: any) => it.surat_masuk_id === id);
+
     if (found) {
       setEditData(found);
       setShowModal(true);
@@ -117,6 +138,7 @@ export function useSuratMasuk() {
   };
 
   const handleDelete = async (id: number | string) => {
+    if (!hasToken) return;
     if (!confirm("Yakin ingin menghapus surat ini?")) return;
 
     const res = await SuratMasukService.delete(id);
@@ -131,6 +153,8 @@ export function useSuratMasuk() {
   };
 
   const handleSubmit = async (formData: SuratMasukFormValues) => {
+    if (!hasToken) return;
+
     const payload = { ...formData };
 
     const res = editData
@@ -155,6 +179,8 @@ export function useSuratMasuk() {
   };
 
   const handleExportXlsx = async () => {
+    if (!hasToken) return;
+
     setExportingXlsx(true);
     const res = await SuratMasukService.export(state, debouncedSearch);
 
@@ -176,6 +202,8 @@ export function useSuratMasuk() {
   };
 
   const handleExportCsv = async () => {
+    if (!hasToken) return;
+
     setExportingCsv(true);
     const res = await SuratMasukService.export(state, debouncedSearch);
 
@@ -255,3 +283,4 @@ export function useSuratMasuk() {
     exportingCsv,
   };
 }
+

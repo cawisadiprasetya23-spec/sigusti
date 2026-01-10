@@ -239,7 +239,7 @@ export default function SuratMasukQueueTable({
             </Button>
 
             <Button size="sm" variant="primary" onClick={handleAddNew}>
-              + Tambah Surat
+              + Tambah Surat 2
             </Button>
           </div>
 

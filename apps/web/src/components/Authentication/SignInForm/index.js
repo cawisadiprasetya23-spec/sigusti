@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import { Row, Col, Form } from "react-bootstrap";
 import Link from "next/link";
 import Image from "next/image";
-import { AuthService } from "@/lib/services/AuthService"; // ← TAMBAHKAN INI
 
-const SignInForm = () => {
+export default function SignInForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -19,25 +19,20 @@ const SignInForm = () => {
     setError("");
     setLoading(true);
 
-    // 🔥 LOGIN KE BACKEND JWT
-    const res = await AuthService.login({
+    const result = await signIn("credentials", {
+      redirect: false,
       username,
       password,
     });
 
     setLoading(false);
 
-    if (!res.ok) {
-      setError(res.error || "Login gagal. Username atau password salah.");
+    if (!result || result.error) {
+      setError("Login gagal. Username atau password salah.");
       return;
     }
 
-    // 🔥 SIMPAN TOKEN & USER
-    localStorage.setItem("authToken", res.data.token);
-    localStorage.setItem("userData", JSON.stringify(res.data.user));
-
-    // 🔥 REDIRECT KE DASHBOARD
-    router.push("/dashboard/surat");
+    router.push("/dashboard/surat-masuk");
   };
 
   return (
@@ -52,6 +47,7 @@ const SignInForm = () => {
             height={804}
           />
         </Col>
+
         <Col lg={6}>
           <div className="mw-480 ms-lg-auto">
             <div className="d-inline-block mb-4">
@@ -70,6 +66,7 @@ const SignInForm = () => {
                 height={26}
               />
             </div>
+
             <h3 className="fs-28 mb-2">Selamat Datang Kembali!</h3>
             <p className="fw-medium fs-16 mb-4">
               Masuk ke akun SIPANDAI Anda
@@ -83,10 +80,9 @@ const SignInForm = () => {
                   className="h-55"
                   placeholder="Username"
                   value={username}
-                  onChange={e => setUsername(e.target.value)}
+                  onChange={(e) => setUsername(e.target.value)}
                   required
                   autoFocus
-                  autoComplete="username"
                 />
               </Form.Group>
 
@@ -97,16 +93,9 @@ const SignInForm = () => {
                   className="h-55"
                   placeholder="Type password"
                   value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  onChange={(e) => setPassword(e.target.value)}
                   required
-                  autoComplete="current-password"
                 />
-              </Form.Group>
-
-              <Form.Group className="mb-4">
-                <Link href='/authentication/forgot-password/' className="fw-medium text-primary text-decoration-none">
-                  Lupa Password ?
-                </Link>
               </Form.Group>
 
               {error && (
@@ -127,18 +116,10 @@ const SignInForm = () => {
                   </div>
                 </button>
               </Form.Group>
-
-              <Form.Group>
-                <p>
-                  Jangan Lupakan Akun Anda.
-                </p>
-              </Form.Group>
             </Form>
           </div>
         </Col>
       </Row>
     </div>
   );
-};
-
-export default SignInForm;
+}

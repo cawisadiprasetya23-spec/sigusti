@@ -1,8 +1,9 @@
 //D:\surat-menyurat-monorepo\apps\api\middleware\auth.js
-// apps/api/middleware/auth.js
 import jwt from "jsonwebtoken";
 
 export function authenticate(req, res, next) {
+console.log("[AUTH] HIT", req.method, req.originalUrl); 
+console.log("[AUTH] HEADER:", req.headers.authorization);  
   const header = req.headers.authorization || "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : null;
 

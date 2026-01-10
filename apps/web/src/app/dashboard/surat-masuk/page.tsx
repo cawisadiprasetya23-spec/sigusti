@@ -1,4 +1,3 @@
-// apps/web/src/app/dashboard/surat-masuk/page.tsx
 "use client";
 
 import React from "react";
@@ -18,8 +17,6 @@ export default function PageSuratMasuk() {
         setStartDate={vm.setStartDate}
         setEndDate={vm.setEndDate}
       />
-
-
       <SuratMasukQueueTable
         items={vm.items}
         loading={vm.loading}
@@ -36,7 +33,6 @@ export default function PageSuratMasuk() {
         showModal={vm.showModal}
         setShowModal={vm.setShowModal}
         editData={vm.editData}
-        setEditData={vm.setEditData}
         page={vm.page}
         setPage={vm.setPage}
         lastPage={vm.lastPage}

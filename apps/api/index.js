@@ -69,18 +69,21 @@ app.use(attachAuditContext);
 // ----------------------------------------
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: process.env.CORS_ORIGIN || "http://localhost:3000",
   })
 );
 
 // ----------------------------------------
 // STATIC FILES
 // ----------------------------------------
-// Semua file di apps/api/uploads bisa diakses via:
-// http://localhost:5000/uploads/<filename>
-// http://localhost:5000/uploads/tindak-lanjut/<filename>
-// http://localhost:5000/uploads/users/<filename>
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// SECURITY NOTE:
+// Jangan expose seluruh uploads secara public karena bisa bypass kontrol akses.
+// Akses file surat masuk dilakukan lewat endpoint API yang sudah auth.
+// Jika butuh public folder tertentu (mis. users avatar), expose khusus subfolder.
+if (process.env.EXPOSE_UPLOADS_PUBLIC === "true") {
+  app.use("/uploads/users", express.static(path.join(__dirname, "uploads/users")));
+  app.use("/uploads/tindak-lanjut", express.static(path.join(__dirname, "uploads/tindak-lanjut")));
+}
 
 // ========================================
 // API ROUTES
@@ -101,15 +104,15 @@ app.use("/api/jenis-surat", jenisSuratRoutes);
 app.use("/api/media-surat", mediaSuratRoutes);
 app.use("/api/status-surat", statusSuratRoutes);
 
-// Surat Masuk (grouped)
+// Surat Masuk (final, no collision)
 app.use("/api/surat-masuk", suratMasukRoutes);
 app.use("/api/surat-masuk/queue", suratMasukQueueRoutes);
 app.use("/api/surat-masuk/timeline", suratMasukTimelineRoutes);
 
-// Surat Keluar (grouped)
+// Surat Keluar
 app.use("/api/surat-keluar", suratKeluarRoutes);
 
-// Disposisi (grouped)
+// Disposisi
 app.use("/api/disposisi", disposisiRoutes);
 app.use("/api/disposisi", disposisiMonitoringRoutes);
 app.use("/api/disposisi", disposisiTindakLanjutRoutes);

@@ -5,8 +5,7 @@ import * as controller from "../controllers/suratMasukTimeline.controller.js";
 
 const router = express.Router();
 
-// GET /api/surat-masuk/:id/timeline
+// Final: GET /api/surat-masuk/timeline/:id
 router.get("/:id", authenticate, controller.getTimeline);
-
 
 export default router;

@@ -11,7 +11,8 @@ export const authOptions = {
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {
-        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+
         const res = await fetch(`${apiBase}/api/auth/login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -22,24 +23,30 @@ export const authOptions = {
         });
 
         const json = await res.json();
-        if (!res.ok || !json?.success || !json?.token) return null;
+
+        if (!res.ok || !json?.success || !json?.token) {
+          return null;
+        }
 
         return {
           backendToken: json.token,
-          user: json.user,
+          ...json.user,
         };
       },
     }),
   ],
+
   session: { strategy: "jwt" },
+
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
         token.backendToken = user.backendToken;
-        token.user = user.user;
+        token.user = user;
       }
       return token;
     },
+
     async session({ session, token }) {
       session.backendToken = token.backendToken;
       session.user = token.user;
