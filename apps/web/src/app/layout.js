@@ -18,13 +18,13 @@ import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "BKPSDM - React Nextjs Admin Dashboard Template",
-  description: "Trezo - React Nextjs Admin Dashboard Template",
+  title: "BKPSDM - Sipandai",
+  description: "SIPANDAI - Aplikasi Surat Menyurat",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={inter.className}>
         <LayoutProvider>
           {children}
